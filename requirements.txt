@@ -1,0 +1,12 @@
+# requirements.txt (version flexible)
+
+fastapi
+uvicorn[standard]
+python-multipart
+
+tensorflow
+pillow
+numpy
+
+python-dotenv
+pydantic
