@@ -3,19 +3,22 @@
 import os
 
 class Settings:
-    # App
-    APP_NAME = "Plant Disease Detection API"
-    VERSION = "1.0.0"
-    DEBUG = os.getenv("DEBUG", "false").lower() == "true"
+    """Configuration de l'application"""
+    
+    # App Info
+    app_name: str = "Plant Disease Detection API"
+    version: str = "1.0.0"
+    debug: bool = os.getenv("DEBUG", "false").lower() == "true"
     
     # CORS
-    CORS_ORIGINS = os.getenv("CORS_ORIGINS", "*")
+    cors_origins: str = os.getenv("CORS_ORIGINS", "*")
     
     # Model
-    MODEL_PATH = os.getenv("MODEL_PATH", "./models/plant_disease_model.h5")
+    model_path: str = os.getenv("MODEL_PATH", "./models/plant_disease_model.h5")
     
-    # Server
-    HOST = os.getenv("HOST", "0.0.0.0")
-    PORT = int(os.getenv("PORT", "8000"))
+    # Server (pour référence, mais pas utilisé par uvicorn directement)
+    host: str = os.getenv("HOST", "0.0.0.0")
+    port: int = int(os.getenv("PORT", "8000"))
 
+# Instance globale
 settings = Settings()
