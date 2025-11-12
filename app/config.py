@@ -1,26 +1,21 @@
 # app/config.py
 
 import os
-from pydantic_settings import BaseSettings
 
-class Settings(BaseSettings):
+class Settings:
     # App
-    app_name: str = "Plant Disease Detection API"
-    version: str = "1.0.0"
-    debug: bool = False
+    APP_NAME = "Plant Disease Detection API"
+    VERSION = "1.0.0"
+    DEBUG = os.getenv("DEBUG", "false").lower() == "true"
     
     # CORS
-    cors_origins: str = "*"  # En prod, mettre les vrais domaines
+    CORS_ORIGINS = os.getenv("CORS_ORIGINS", "*")
     
     # Model
-    model_path: str = os.getenv("MODEL_PATH", "./models/plant_disease_model.h5")
+    MODEL_PATH = os.getenv("MODEL_PATH", "./models/plant_disease_model.h5")
     
     # Server
-    host: str = "0.0.0.0"
-    port: int = int(os.getenv("PORT", 8000))
-    
-    class Config:
-        env_file = ".env"
-        case_sensitive = False
+    HOST = os.getenv("HOST", "0.0.0.0")
+    PORT = int(os.getenv("PORT", "8000"))
 
 settings = Settings()
